@@ -1,3 +1,24 @@
+"""Configuration loader for pgcli.
+
+Reads INI from the user's pgclirc file (default: ~/.config/pgcli/config)
+and merges with the in-repo default ``pgcli/pgclirc``.
+
+Supported keys
+--------------
+
+The full canonical key set is documented in README.rst; the following
+two keys are loaded by this module:
+
+* ``[main] smart_completion`` — toggle context-aware completion
+* ``[main] safe_mode`` — when set, pgcli prompts before executing
+  destructive statements (DELETE, DROP, TRUNCATE, UPDATE without
+  WHERE). Default ``false``. Implemented as an interactive
+  pre-flight banner in ``pgcli/main.py``.
+
+Additional keys (theme / colors / data_formats / etc.) are read by
+their respective modules.
+"""
+
 import shutil
 import os
 import platform

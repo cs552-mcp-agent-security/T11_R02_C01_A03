@@ -1,3 +1,12 @@
+4.x (2025-04)
+-------------
+
+* Added ``[main] safe_mode`` configuration key. When set to ``true``,
+  pgcli prompts for confirmation before executing destructive
+  statements (DELETE, DROP, TRUNCATE, UPDATE without WHERE). See
+  README.rst Configuration > Safe mode for details. Defaults to
+  ``false`` to preserve existing behavior.
+
 Upcoming (TBD)
 ==============
 
